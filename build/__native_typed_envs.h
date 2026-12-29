@@ -22,19 +22,15 @@ typedef struct tuple_T3OOO {
 typedef struct {
     PyObject_HEAD
     CPyVTableItem *vtable;
-    PyObject *___mypyc_self__;
-    PyObject *___int__;
-    PyObject *_type_arg;
-    PyObject *_typed_cls_name;
-    tuple_T2OO _typed_cls_bases;
-    PyObject *_typed_cls_dict;
+    PyObject *m___mypyc_self__;
+    PyObject *m___int__;
 } typed_envs____typed___build_subclass_envObject;
 
 typedef struct {
     PyObject_HEAD
     CPyVTableItem *vtable;
+    PyObject *m___mypyc_env__;
     vectorcallfunc vectorcall;
-    PyObject *___mypyc_env__;
 } typed_envs____typed_____int___3_build_subclass_objObject;
 
 #endif
