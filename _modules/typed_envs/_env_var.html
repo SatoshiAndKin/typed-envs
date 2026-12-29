@@ -77,7 +77,7 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">override</span>
 
-<span class="n">T</span> <span class="o">=</span> <span class="n">TypeVar</span><span class="p">(</span><span class="s2">&quot;T&quot;</span><span class="p">)</span>
+<span class="n">T</span> <span class="o">=</span> <span class="n">TypeVar</span><span class="p">(</span><span class="s2">"T"</span><span class="p">)</span>
 
 
 <span class="c1"># NOTE: though this lib does create specialized subclasses, users should consider this class as @final</span>
@@ -85,7 +85,7 @@
 <a class="viewcode-back" href="../../source/typed_envs.html#typed_envs.EnvironmentVariable">[docs]</a>
 <span class="nd">@final</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">EnvironmentVariable</span><span class="p">(</span><span class="n">Generic</span><span class="p">[</span><span class="n">T</span><span class="p">]):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Base class for creating custom wrapper subclasses on the fly.</span>
 
 <span class="sd">    Note:</span>
@@ -105,7 +105,7 @@
 <span class="sd">        .. code-block:: python</span>
 
 <span class="sd">            import typed_envs</span>
-<span class="sd">            some_var = typed_envs.create_env(&quot;SET_WITH_THIS_ENV&quot;, int, 10)</span>
+<span class="sd">            some_var = typed_envs.create_env("SET_WITH_THIS_ENV", int, 10)</span>
 
 <span class="sd">            &gt;&gt;&gt; isinstance(some_var, int)</span>
 <span class="sd">            True</span>
@@ -121,7 +121,7 @@
 <span class="sd">            &gt;&gt;&gt; some_var</span>
 <span class="sd">            EnvironmentVariable[int](name=`SET_WITH_THIS_ENV`, default_value=10, using_default=True)</span>
 <span class="sd">            &gt;&gt;&gt; str(some_var)</span>
-<span class="sd">            &quot;10&quot;</span>
+<span class="sd">            "10"</span>
 <span class="sd">            &gt;&gt;&gt; some_var + 5</span>
 <span class="sd">            15</span>
 <span class="sd">            &gt;&gt;&gt; 20 / some_var</span>
@@ -129,7 +129,7 @@
 
 <span class="sd">    See Also:</span>
 <span class="sd">        :func:`create_env`, :class:`EnvVarFactory`</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="c1"># TODO: give these docstrings</span>
     <span class="n">_default_value</span><span class="p">:</span> <span class="n">Any</span>
@@ -138,19 +138,19 @@
     <span class="n">_init_arg0</span><span class="p">:</span> <span class="n">Any</span>
 
     <span class="n">__args__</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">type</span><span class="p">[</span><span class="nb">object</span><span class="p">]]</span>
-    <span class="n">__origin__</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">type</span><span class="p">[</span><span class="s2">&quot;EnvironmentVariable[Any]&quot;</span><span class="p">]]</span>
+    <span class="n">__origin__</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">type</span><span class="p">[</span><span class="s2">"EnvironmentVariable[Any]"</span><span class="p">]]</span>
 
 <div class="viewcode-block" id="EnvironmentVariable.__init__">
 <a class="viewcode-back" href="../../source/typed_envs.html#typed_envs.EnvironmentVariable.__init__">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="ow">is</span> <span class="n">EnvironmentVariable</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
-                <span class="s2">&quot;You should not initialize these directly, please use the factory&quot;</span>
+                <span class="s2">"You should not initialize these directly, please use the factory"</span>
             <span class="p">)</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
         <span class="k">except</span> <span class="ne">TypeError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-            <span class="n">expected</span> <span class="o">=</span> <span class="s2">&quot;object.__init__() takes exactly one argument (the instance to initialize)&quot;</span>
+            <span class="n">expected</span> <span class="o">=</span> <span class="s2">"object.__init__() takes exactly one argument (the instance to initialize)"</span>
             <span class="k">if</span> <span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span> <span class="o">!=</span> <span class="n">expected</span><span class="p">:</span>
                 <span class="k">raise</span></div>
 
@@ -161,13 +161,13 @@
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
         <span class="n">base_type</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">__args__</span>
         <span class="n">string_from_base</span> <span class="o">=</span> <span class="n">base_type</span><span class="o">.</span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
-        <span class="c1"># NOTE: If this returns True, base type&#39;s `__str__` method calls `__repr__` and our custom `__repr__` breaks it.</span>
+        <span class="c1"># NOTE: If this returns True, base type's `__str__` method calls `__repr__` and our custom `__repr__` breaks it.</span>
         <span class="k">if</span> <span class="n">string_from_base</span> <span class="o">==</span> <span class="nb">repr</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-            <span class="c1"># We broke it but it&#39;s all good, we can fix it with some special case logic.</span>
+            <span class="c1"># We broke it but it's all good, we can fix it with some special case logic.</span>
             <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="nb">bool</span><span class="p">(</span><span class="bp">self</span><span class="p">))</span> <span class="k">if</span> <span class="n">base_type</span> <span class="ow">is</span> <span class="nb">bool</span> <span class="k">else</span> <span class="n">base_type</span><span class="o">.</span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
         <span class="k">return</span> <span class="p">(</span>
             <span class="n">base_type</span><span class="o">.</span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
-            <span class="k">if</span> <span class="s2">&quot;object at 0x&quot;</span> <span class="ow">in</span> <span class="n">string_from_base</span>
+            <span class="k">if</span> <span class="s2">"object at 0x"</span> <span class="ow">in</span> <span class="n">string_from_base</span>
             <span class="k">else</span> <span class="n">string_from_base</span>
         <span class="p">)</span></div>
 
@@ -178,13 +178,13 @@
     <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
         <span class="n">base_type</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">__args__</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_using_default</span><span class="p">:</span>
-            <span class="k">return</span> <span class="s2">&quot;EnvironmentVariable[</span><span class="si">{}</span><span class="s2">](name=`</span><span class="si">{}</span><span class="s2">`, default_value=</span><span class="si">{}</span><span class="s2">, using_default=True)&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+            <span class="k">return</span> <span class="s2">"EnvironmentVariable[</span><span class="si">{}</span><span class="s2">](name=`</span><span class="si">{}</span><span class="s2">`, default_value=</span><span class="si">{}</span><span class="s2">, using_default=True)"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
                 <span class="n">base_type</span><span class="o">.</span><span class="vm">__qualname__</span><span class="p">,</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_env_name</span><span class="p">,</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_default_value</span><span class="p">,</span>
             <span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">return</span> <span class="s2">&quot;EnvironmentVariable[</span><span class="si">{}</span><span class="s2">](name=`</span><span class="si">{}</span><span class="s2">`, default_value=</span><span class="si">{}</span><span class="s2">, current_value=</span><span class="si">{}</span><span class="s2">)&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+            <span class="k">return</span> <span class="s2">"EnvironmentVariable[</span><span class="si">{}</span><span class="s2">](name=`</span><span class="si">{}</span><span class="s2">`, default_value=</span><span class="si">{}</span><span class="s2">, current_value=</span><span class="si">{}</span><span class="s2">)"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
                 <span class="n">base_type</span><span class="o">.</span><span class="vm">__qualname__</span><span class="p">,</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_env_name</span><span class="p">,</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_default_value</span><span class="p">,</span>
@@ -194,19 +194,19 @@
 
 <div class="viewcode-block" id="EnvironmentVariable.__class_getitem__">
 <a class="viewcode-back" href="../../source/typed_envs.html#typed_envs.EnvironmentVariable.__class_getitem__">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">__class_getitem__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">type_arg</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">T</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">type</span><span class="p">[</span><span class="s2">&quot;EnvironmentVariable[T]&quot;</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">__class_getitem__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">type_arg</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">T</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">type</span><span class="p">[</span><span class="s2">"EnvironmentVariable[T]"</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Returns a mixed subclass of `type_arg` and :class:`EnvironmentVariable` that does 2 things:</span>
-<span class="sd">         - modifies the __repr__ method so its clear an object&#39;s value was set with an env var while when inspecting variables</span>
+<span class="sd">         - modifies the __repr__ method so its clear an object's value was set with an env var while when inspecting variables</span>
 <span class="sd">         - ensures the instance will type check as an :class:`EnvironmentVariable` object without losing information about its actual type</span>
 
 <span class="sd">        Aside from these two things, subclass instances will function exactly the same as any other instance of `typ`.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="bp">cls</span> <span class="ow">is</span> <span class="n">EnvironmentVariable</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">_build_subclass</span><span class="p">(</span><span class="n">type_arg</span><span class="p">)</span>  <span class="c1"># type: ignore [arg-type]</span>
         <span class="k">return</span> <span class="n">cast</span><span class="p">(</span>
-            <span class="nb">type</span><span class="p">[</span><span class="s2">&quot;EnvironmentVariable[T]&quot;</span><span class="p">],</span>
-            <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">__class_getitem__</span><span class="p">(</span><span class="n">type_arg</span><span class="p">),</span>
+            <span class="nb">type</span><span class="p">[</span><span class="s2">"EnvironmentVariable[T]"</span><span class="p">],</span>
+            <span class="n">cast</span><span class="p">(</span><span class="n">Any</span><span class="p">,</span> <span class="nb">super</span><span class="p">())</span><span class="o">.</span><span class="n">__class_getitem__</span><span class="p">(</span><span class="n">type_arg</span><span class="p">),</span>
         <span class="p">)</span></div>
 
 
@@ -221,18 +221,18 @@
 
 
 <span class="nd">@lru_cache</span><span class="p">(</span><span class="n">maxsize</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">_build_subclass</span><span class="p">(</span><span class="n">type_arg</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">T</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">type</span><span class="p">[</span><span class="s2">&quot;EnvironmentVariable[T]&quot;</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_build_subclass</span><span class="p">(</span><span class="n">type_arg</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">T</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">type</span><span class="p">[</span><span class="s2">"EnvironmentVariable[T]"</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Returns a mixed subclass of `type_arg` and :class:`EnvironmentVariable` that does 2 things:</span>
-<span class="sd">     - modifies the __repr__ method so its clear an object&#39;s value was set with an env var while when inspecting variables</span>
+<span class="sd">     - modifies the __repr__ method so its clear an object's value was set with an env var while when inspecting variables</span>
 <span class="sd">     - ensures the instance will type check as an :class:`EnvironmentVariable` object without losing information about its actual type</span>
 
 <span class="sd">    Aside from these two things, subclass instances will function exactly the same as any other instance of `typ`.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">typed_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">_typed</span>
 
     <span class="k">return</span> <span class="n">cast</span><span class="p">(</span>
-        <span class="nb">type</span><span class="p">[</span><span class="s2">&quot;EnvironmentVariable[T]&quot;</span><span class="p">],</span>
+        <span class="nb">type</span><span class="p">[</span><span class="s2">"EnvironmentVariable[T]"</span><span class="p">],</span>
         <span class="n">_typed</span><span class="o">.</span><span class="n">build_subclass</span><span class="p">(</span><span class="n">cast</span><span class="p">(</span><span class="n">Hashable</span><span class="p">,</span> <span class="n">type_arg</span><span class="p">)),</span>
     <span class="p">)</span>
 </pre></div>
